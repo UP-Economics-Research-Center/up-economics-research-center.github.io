@@ -12,6 +12,10 @@ from responsive_images import portrait_source
 
 ROOT = Path(__file__).resolve().parents[1]
 e = html.escape
+ICON_LINKS = (
+    '<link rel="icon" type="image/png" sizes="192x192" href="/design/assets/brand/up/favicon-192.png">'
+    '<link rel="apple-touch-icon" sizes="180x180" href="/design/assets/brand/up/favicon-180.png">'
+)
 
 
 def paragraphs(text, cls=''):
@@ -223,7 +227,7 @@ def apply_seo(site, data, settings, image_html, render_authors, recency_badge):
     pub_by_slug = {pub['slug']: pub for pub in data['publications']}
     for path in site.rglob('*.html'):
         rel = path.relative_to(site).as_posix()
-        markup = path.read_text()
+        markup = path.read_text().replace('</head>', ICON_LINKS + '</head>', 1)
         if rel.startswith('admin/'):
             markup = markup.replace('</head>', '<meta name="robots" content="noindex"></head>')
             path.write_text(markup)

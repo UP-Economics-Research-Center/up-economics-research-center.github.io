@@ -15,8 +15,11 @@ from site_locales import generate_languages, LocaleError
 from media_dimensions import image_dimensions
 from responsive_images import image_source, portrait_source
 from site_seo import apply_seo
-from seminar_sheet import load_feed, split_sessions, settings as sheet_settings, SheetError
-from seminar_calendar import seminar_text, calendar_event, google_calendar_url
+from seminar_sheet import load_feed, split_sessions, SheetError
+from seminar_calendar import (
+    SITE_URL, calendar_event, google_calendar_url, seminar_text, subscription_path,
+    write_subscription_calendars,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
@@ -501,7 +504,7 @@ def render_presentation(item: dict, language: str, day: str) -> str:
     event = calendar_event(day, item, language)
     if event:
         body += (
-            f'<p class="seminar-calendar"><a class="text-link" href="{e(google_calendar_url(event))}" target="_blank" rel="noopener noreferrer">'
+            f'<p class="seminar-calendar"><a class="text-link" href="{e(google_calendar_url(event, language))}" target="_blank" rel="noopener noreferrer">'
             '<span>Add to Google Calendar</span></a></p>'
         )
     return f'<section class="seminar-presentation" id="{e(item["id"])}">{body}</section>'
@@ -525,11 +528,33 @@ def render_schedule(items: list[dict], *, archived=False, language="en") -> str:
     return records + f'<p class="note" data-seminar-empty{hidden}>{message}</p>'
 
 
-def render_seminar_information(settings: dict) -> str:
+def render_seminar_subscription(language: str) -> str:
+    url = SITE_URL + subscription_path(language)
+    app_url = "webcal://" + url.removeprefix("https://")
+    return (
+        '<details class="seminar-subscription">'
+        '<summary class="button"><span>Subscribe to the seminar calendar</span>'
+        '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none">'
+        '<path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></summary>'
+        '<div class="seminar-subscription-options">'
+        '<p>Upcoming and newly announced seminars appear as your calendar syncs.</p>'
+        f'<p><a href="{e(app_url)}">Open in your calendar app</a></p>'
+        '<label class="filter-field" for="seminar-subscription-url">Calendar subscription link</label>'
+        '<div class="seminar-subscription-copy">'
+        f'<input id="seminar-subscription-url" type="url" readonly value="{e(url)}">'
+        '<button type="button" class="button" data-copy-calendar hidden>Copy link</button></div>'
+        '<span role="status" class="seminar-subscription-status" data-copy-calendar-status></span>'
+        '<p><a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener noreferrer">Open Google Calendar on a computer</a>'
+        ' <span>and paste the link in From URL. In Outlook on the web, use Add calendar → Subscribe from web.</span></p>'
+        '</div></details>'
+    )
+
+
+def render_seminar_information(settings: dict, language="en") -> str:
     description = f'<p>{e(settings["seminar_description"])}</p>' if settings.get("seminar_description") else ""
     schedule = "".join(f'<p>{e(settings[field])}</p>' for field in ("seminar_schedule", "seminar_schedule_note") if settings.get(field))
-    full_schedule = external_anchor(sheet_settings()["schedule_url"], "View full schedule")
-    return f'<div class="seminar-overview"><div>{description}<p>{full_schedule}</p></div><aside class="seminar-schedule"><h3>Format and schedule</h3>{schedule}</aside></div>'
+    subscription = render_seminar_subscription(language)
+    return f'<div class="seminar-overview"><div>{description}{subscription}</div><aside class="seminar-schedule"><h3>Format and schedule</h3>{schedule}</aside></div>'
 
 
 def render_seminar_proposals(settings: dict) -> str:
@@ -914,6 +939,7 @@ def build() -> None:
             write_json(site / name, value)
         if sheet_feed:
             write_json(site / "seminars-sheet.json", sheet_feed)
+            write_subscription_calendars(site, sheet_feed, data["seminars"])
 
         search = list(pages)
         search.append(page_entry("Media", "Media", "BOLD blog podcast", "/media.html", "Media"))
@@ -997,6 +1023,7 @@ def build() -> None:
         search = [row for row in search if not any(not site_settings.get("show_" + section, False) and re.search(r"/" + section + r"\.html(?:[?#]|$)", row["url"]) for section in ("news", "seminars"))]
         write_json(site / "search-index.json", search)
         generate_languages(site, public_data, site_settings, about_settings, sheet_feed, {
+            "seminar_information": render_seminar_information(about_settings, "es"),
             "seminar_upcoming": render_schedule(upcoming_seminars, language="es"),
             "seminar_archive": render_schedule(past_seminars, archived=True, language="es"),
         })
