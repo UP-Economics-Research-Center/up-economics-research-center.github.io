@@ -5,6 +5,22 @@
   if (!upcoming || !archive) return;
   const records = [...document.querySelectorAll('.seminar-record[data-event-date]')];
   const language = document.documentElement.lang === 'es' ? 'es' : 'en';
+  const calendarUrl = document.getElementById('seminar-subscription-url');
+  const copyCalendar = document.querySelector('[data-copy-calendar]');
+  const copyStatus = document.querySelector('[data-copy-calendar-status]');
+  if (calendarUrl && copyCalendar && copyStatus && navigator.clipboard?.writeText) {
+    copyCalendar.hidden = false;
+    copyCalendar.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(calendarUrl.value);
+        copyStatus.textContent = language === 'es' ? 'Enlace copiado.' : 'Link copied.';
+      } catch {
+        calendarUrl.focus();
+        calendarUrl.select();
+        copyStatus.textContent = language === 'es' ? 'Copia el enlace seleccionado.' : 'Copy the selected link.';
+      }
+    });
+  }
   const clock = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
