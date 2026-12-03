@@ -129,8 +129,8 @@ def render_homepage_research_network(language: str) -> str:
     """Show the editorial selection of current coauthor institutions, not formal partners."""
     groups = (
         ("United States", "Estados Unidos", ("University of California, Berkeley", "University of Chicago", "Harvard University", "University of Michigan", "University of Arizona", "New York University", "San Diego State University", "University of Illinois Urbana-Champaign", "University of Notre Dame", "Sam Houston State University",)),
-        ("Mexico", "México", ("Instituto Tecnológico Autónomo de México (ITAM)", "IPADE Business School",)),
-        ("Spain", "España", ("Universidad de Alcalá", "Universidad de Navarra", "Universidade de Vigo",)),
+        ("Mexico", "México", ("IPADE Business School", "Instituto Tecnológico Autónomo de México (ITAM)",)),
+        ("Spain", "España", ("Universidad de Navarra", "Universidad de Alcalá", "Universidade de Vigo",)),
         ("Brazil", "Brasil", ("Universidade Estadual do Oeste do Paraná (Unioeste)",)),
         ("Peru", "Perú", ("Universidad de Piura",)),
         ("International organizations", "Organismos internacionales", (("World Bank", "Banco Mundial"), ("UNICEF Innocenti, Office of Strategy and Evidence", "UNICEF Innocenti, Oficina de Estrategia y Evidencia"),)),
