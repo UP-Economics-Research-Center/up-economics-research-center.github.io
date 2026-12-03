@@ -155,7 +155,7 @@ def render_homepage_research_network(language: str) -> str:
             location = location_by_pin.get(pin)
             location_html = f'<small>{html.escape(location[int(is_es)])}</small>' if location else ''
             rows.append(f'<li><span class="erc-map-pin">{pin}</span><span>{name}{location_html}</span></li>')
-        klass = 'erc-map-us' if start == 1 else ''
+        klass = 'erc-map-us' if start == 1 else 'erc-map-spain' if country_en == 'Spain' else ''
         items.append(
             f'<section><h3>{html.escape(country)}</h3><ol start="{start}" class="{klass}">{"".join(rows)}</ol></section>'
         )
@@ -167,22 +167,24 @@ def render_homepage_research_network(language: str) -> str:
             '<div class="wrap"><div class="section-intro">'
             f'<h2 id="research-collaborations-heading">{heading}</h2><p>{intro}</p></div>'
             '<div class="erc-map-layout">'
-            f'<img class="erc-map-image" src="/design/assets/research-collaborations-map.svg" width="910" height="687" loading="lazy" decoding="async" alt="{map_alt}">'
+            f'<div class="erc-map-frame"><img class="erc-map-image" src="/design/assets/research-collaborations-map.svg" width="910" height="687" loading="lazy" decoding="async" alt="{map_alt}"></div>'
             f'<div class="erc-map-key">{"".join(items)}</div></div></div></section>')
 
 
 ERC_RESEARCH_MAP_STYLE = """<style>
-#research-collaborations .erc-map-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:start}
-#research-collaborations .erc-map-image{width:100%;height:auto;display:block}
+#research-collaborations .erc-map-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:stretch}
+#research-collaborations .erc-map-frame{position:relative;min-width:0;background:#f6f2ed}
+#research-collaborations .erc-map-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 #research-collaborations .erc-map-key section+section{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}
 #research-collaborations .erc-map-key h3{color:var(--wine);font-family:var(--serif);font-weight:var(--type-regular);font-size:clamp(20px,1.55vw,26px);line-height:1.15;margin:0 0 8px}
 #research-collaborations .erc-map-key ol{list-style:none;padding:0;margin:0;display:grid;gap:5px 12px}
 #research-collaborations .erc-map-key .erc-map-us{grid-auto-flow:column;grid-template-rows:repeat(5,auto);grid-template-columns:repeat(2,minmax(0,1fr))}
+#research-collaborations .erc-map-key .erc-map-spain{grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:repeat(2,minmax(0,1fr))}
 #research-collaborations .erc-map-key li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;font-size:clamp(14px,1.12vw,16px);line-height:1.32;overflow-wrap:anywhere}
 #research-collaborations .erc-map-pin{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--wine);color:#fff;font-size:11px;font-weight:700;line-height:1}
 #research-collaborations .erc-map-key small{display:block;color:var(--muted);font-size:0.87em;margin-top:1px}
-@media(max-width:880px){#research-collaborations .erc-map-layout{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){#research-collaborations .erc-map-key .erc-map-us{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none}}
+@media(max-width:880px){#research-collaborations .erc-map-layout{grid-template-columns:minmax(0,1fr)}#research-collaborations .erc-map-image{position:static;height:auto}}
+@media(max-width:480px){#research-collaborations .erc-map-key :is(.erc-map-us,.erc-map-spain){grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none}}
 </style>"""
 
 
