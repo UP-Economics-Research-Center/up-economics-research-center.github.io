@@ -137,8 +137,8 @@ def render_homepage_research_network(language: str) -> str:
     )
     is_es = language == 'es'
     heading = 'Colaboraciones en investigación' if is_es else 'Research collaborations'
-    intro = ('Nuestro equipo de investigación ha publicado trabajos en coautoría con colegas de las siguientes instituciones.'
-             if is_es else 'Our researchers have co-authored work with colleagues at the institutions below.')
+    intro = ('Nuestro equipo de investigación trabaja con colegas de las siguientes instituciones.'
+             if is_es else 'Our researchers work with colleagues at the institutions below.')
     items = []
     for country_en, country_es, institutions in groups:
         country = country_es if is_es else country_en
