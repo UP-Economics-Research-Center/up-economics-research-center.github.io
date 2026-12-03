@@ -128,7 +128,7 @@ def decorate(source, english_url, language):
 def render_homepage_research_network(language: str) -> str:
     """Show the editorial selection of current coauthor institutions, not formal partners."""
     groups = (
-        ("United States", "Estados Unidos", ("University of California, Berkeley", "University of Chicago", "Harvard University", "University of Michigan", "University of Arizona", "New York University", "San Diego State University", "University of Illinois Urbana-Champaign", "University of Notre Dame", "Sam Houston State University", "Johns Hopkins University",)),
+        ("United States", "Estados Unidos", ("Harvard University", "Johns Hopkins University", "University of California, Berkeley", "University of Chicago", "University of Michigan", "New York University", "University of Illinois Urbana-Champaign", "University of Notre Dame", "University of Arizona", "San Diego State University", "Sam Houston State University",)),
         ("Mexico", "México", ("IPADE Business School", "Instituto Tecnológico Autónomo de México (ITAM)",)),
         ("Spain", "España", ("Universidad de Navarra", "Universidad de Alcalá", "Universidade de Vigo",)),
         ("Brazil", "Brasil", ("Universidade Estadual do Oeste do Paraná (Unioeste)",)),
