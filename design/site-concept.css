@@ -1372,3 +1372,31 @@ button,input,select,textarea,.button,.text-link,.filter-field,.filters label,
 .seminar-archive-pages{align-items:center;flex-wrap:wrap}
 .seminar-archive-pages button:disabled{opacity:.45;cursor:default}
 @media(max-width:700px){.seminar-page .seminar-archive-filters{grid-template-columns:minmax(0,1fr)}.seminar-page .seminar-archive-filters>.filter-field,.seminar-page .seminar-archive-filters>button{grid-column:1/-1}}
+
+/* Compact seminar entries: title and abstract on the left, practical details on the right. */
+.seminar-agenda .seminar-record{padding-block:18px}
+.seminar-presentations{max-width:none}
+.seminar-presentation h3{margin-bottom:6px}
+.seminar-summary > :last-child{margin-bottom:0}
+.seminar-presentation .seminar-logistics{display:flex;flex-wrap:wrap;align-content:start;align-items:baseline;gap:6px 16px;min-width:0}
+.seminar-presentation .seminar-logistics > p{margin:0;line-height:1.45}
+.seminar-presentation .seminar-logistics .seminar-calendar a{white-space:normal}
+.seminar-presentation + .seminar-presentation{margin-top:18px;padding-top:18px}
+@media(min-width:901px){
+ .seminar-agenda .seminar-record[data-source=sheet]{grid-template-columns:minmax(150px,17%) minmax(0,1fr);gap:24px}
+ .seminar-presentation{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:10px 24px;align-items:start}
+ .seminar-presentation .seminar-logistics{padding-top:4px}
+ .seminar-agenda .seminar-record:not([data-source=sheet]){grid-template-columns:minmax(150px,17%) minmax(0,1fr) auto;gap:24px}
+}
+@media(max-width:900px){
+ .seminar-presentation .seminar-logistics{margin-top:8px}
+ .seminar-agenda .seminar-record{gap:6px}
+}
+
+/* Homepage collaboration and seminar page hierarchy. */
+.home-section.home-contact{padding-top:0}
+.home-section:has(+ .home-contact){padding-bottom:clamp(18px,3vw,36px)}
+.home-contact .peer-review{margin-top:24px}
+.home-contact .peer-review h3{margin:0 0 10px;color:#000;font-size:clamp(24px,2.4vw,32px);font-family:var(--serif);font-weight:var(--type-regular);line-height:1.2}
+.seminar-content .seminar-page-order{margin-top:0;gap:clamp(32px,4vw,56px)}
+.seminar-page .seminar-page-order>.seminar-proposals{margin-top:0}
