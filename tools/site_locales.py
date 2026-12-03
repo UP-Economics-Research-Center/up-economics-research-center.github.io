@@ -129,8 +129,8 @@ def render_homepage_research_network(language: str) -> str:
     """Show the editorial selection of current coauthor institutions, not formal partners."""
     groups = (
         ("United States", "Estados Unidos", ("University of California, Berkeley", "University of Chicago", "Harvard University", "University of Michigan", "University of Arizona", "New York University", "San Diego State University", "University of Illinois Urbana-Champaign", "University of Notre Dame", "Sam Houston State University",)),
-        ("Mexico", "México", ("Instituto Tecnológico Autónomo de México (ITAM)", "IPADE Business School",)),
-        ("Spain", "España", ("Universidad de Alcalá", "Universidad de Navarra", "Universidade de Vigo",)),
+        ("Mexico", "México", ("IPADE Business School", "Instituto Tecnológico Autónomo de México (ITAM)",)),
+        ("Spain", "España", ("Universidad de Navarra", "Universidad de Alcalá", "Universidade de Vigo",)),
         ("Brazil", "Brasil", ("Universidade Estadual do Oeste do Paraná (Unioeste)",)),
         ("Peru", "Perú", ("Universidad de Piura",)),
         ("International organizations", "Organismos internacionales", (("World Bank", "Banco Mundial"), ("UNICEF Innocenti, Office of Strategy and Evidence", "UNICEF Innocenti, Oficina de Estrategia y Evidencia"),)),
@@ -219,6 +219,7 @@ def generate_languages(site: Path, data, settings, about, sheet_feed=None, semin
     if legal['review_status'] == 'approved' and not (legal.get('reviewed_by') and legal.get('reviewed_on')):
         raise LocaleError('Legal approval needs a reviewer and review date.')
     pairs = dict(ui)
+    pairs['Conference'] = 'Conferencia'
     # The title is editorial content, so translate the action rather than matching
     # a single hard-coded title in the interface dictionary.
     if settings.get('campus_video_title'):
@@ -372,19 +373,23 @@ def generate_languages(site: Path, data, settings, about, sheet_feed=None, semin
         rel = path.relative_to(site).as_posix()
         english_url = '/' if rel == 'index.html' else '/' + rel.removesuffix('index.html') if rel.startswith('publications/') else '/' + rel
         source = path.read_text().replace('<b>At the Center</b>', '<b>At the Center</b><a href="/media.html">Media</a>').replace('</footer>', '<nav class="wrap legal-footer" aria-label="Legal information"><a href="/privacy.html">Privacy notice</a><a href="/terms.html">Terms of use</a><a href="/cookies.html">Storage and external services</a><a href="/rights.html">Copyright and attribution</a><a href="/photo-credits.html">Image credits</a></nav></footer>')
-        # Keep the conference in the same position in both header menus.
-        conference_link = '<a href="/annual-conference.html">Annual Conference</a>'
-        source = re.sub(
-            r'<header\b[^>]*>.*?</header>',
-            lambda header: re.sub(
+        # Insert the same navigation links in the desktop and mobile headers.
+        home_active = rel in {'index.html', 'design/homepage-concept.html'}
+        home_state = ' class="active" aria-current="page"' if home_active else ''
+        home_link = f'<a href="/"{home_state}>Home</a>'
+        conference_link = '<a href="/annual-conference.html">Conference</a>'
+        def update_header(header):
+            links = re.sub(
+                r'<a\b[^>]*\bhref="(?:/|/design/|design/)?research\.html"[^>]*>Research</a>',
+                lambda link: home_link + link[0],
+                header[0],
+            )
+            return re.sub(
                 r'<a\b[^>]*\bhref="(?:/|/design/|design/)?publications\.html"[^>]*>Publications</a>',
                 lambda link: link[0] + conference_link,
-                header[0],
-            ),
-            source,
-            count=1,
-            flags=re.S,
-        )
+                links,
+            )
+        source = re.sub(r'<header\b[^>]*>.*?</header>', update_header, source, count=1, flags=re.S)
         footer = ('<div class="footer-bottom"><span>' + html.escape(settings['university']) + ' · ' + html.escape(settings['center_name']) + '</span><span>' + html.escape(settings.get('footer_note', '')) + '</span></div>')
         if settings.get('faculty_portal_url'):
             footer = footer.removesuffix('</div>') + '<a href="' + html.escape(settings['faculty_portal_url'], quote=True) + '" target="_blank" rel="noopener noreferrer">UP ERC Faculty Portal (Log in)</a></div>'
