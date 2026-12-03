@@ -49,7 +49,7 @@
    const score=(name===query?100:0)+(name.startsWith(query)?40:0)+(name.includes(query)?20:0)+terms.filter(term=>name.includes(term)).length*5;
    return {item,match,score};
   }).filter(x=>x.match).sort((a,b)=>b.score-a.score).map(x=>x.item);
-  status.textContent=matches.length ? (language==='es'?matches.length+' resultados para “':matches.length+' result'+(matches.length===1?'':'s')+' for “')+input.value.trim()+'”' : (indexAvailable?(language==='es'?'Sin resultados para “':'No results for “')+input.value.trim()+'”':t('Search index unavailable. Browse the site sections below.'));
+  status.textContent=matches.length ? (language==='es'?matches.length+' resultado'+(matches.length===1?'':'s')+' para “':matches.length+' result'+(matches.length===1?'':'s')+' for “')+input.value.trim()+'”' : (indexAvailable?(language==='es'?'Sin resultados para “':'No results for “')+input.value.trim()+'”':t('Search index unavailable. Browse the site sections below.'));
   if(matches.length){draw(matches);return;}
   const hint=document.createElement('p');hint.className='search-empty';hint.textContent=t('Try a broader topic, such as education or development, or browse these sections.');
   results.append(hint);draw(index.slice(0,4));
