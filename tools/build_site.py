@@ -571,12 +571,13 @@ def render_scope(settings: dict) -> str:
     return f'<div class="eyebrow">Research scope</div>{heading}<p>{e(settings.get("scope", ""))}</p><p>{e(settings.get("affiliation", ""))}</p>'
 
 
-def render_about(settings: dict) -> str:
+def render_about(settings: dict, include_peer_review: bool = False) -> str:
     if not settings.get("published"):
         return '<p class="note">About information is under review.</p>'
     address = "<br>".join(e(line) for line in settings.get("address", "").splitlines())
     note = f'<p class="note">{e(settings["editorial_note"])}</p>' if settings.get("editorial_note") else ""
-    return (f'<div><div class="eyebrow">Collaboration</div><h2>Work with the Center</h2><p>{e(settings["collaboration"])}</p></div>'
+    peer_review = ("<section class=\"peer-review\" id=\"peer-review\" aria-labelledby=\"peer-review-heading\"><h3 id=\"peer-review-heading\">Peer review</h3><p>Get feedback from a UP researcher outside your immediate research team before submitting your paper to a journal.</p><a class=\"button\" href=\"https://forms.gle/uJ3Wa5bNNx2yxN6n7\">Submit a peer review request</a></section>" if include_peer_review else "")
+    return (f'<div><div class="eyebrow">Collaboration</div><h2>Work with the Center</h2><p>{e(settings["collaboration"])}</p>{peer_review}</div>'
             f'<aside id="contact"><div class="eyebrow">Contact</div><h2>Get in touch</h2><p>{e(settings.get("contact_intro", ""))}</p>'
             f'<a class="text-link" href="mailto:{e(settings.get("contact_email", ""))}">{e(settings.get("contact_email", ""))} →</a><address>{address}</address>{note}</aside>')
 
@@ -833,13 +834,13 @@ def build() -> None:
                             "homepage_areas": "".join(render_area(a, i, home=True) for i, a in enumerate(data["research_areas"], 1)) or '<p class="note">Verified research areas will appear here.</p>',
                             "video_caption": e(site_settings.get("campus_video_caption", "")) or None,
                             "home_scope": render_scope(about_settings),
-                            "home_contact": render_about(about_settings)},
+                            "home_contact": render_about(about_settings, include_peer_review=True)},
             "design/homepage-concept.html": {"home_heading": e(site_settings.get("hero_heading", "")) or None,
                             "home_summary": e(site_settings.get("hero_summary", "")).replace("UPward", '<span class="up-emphasis">UP</span>ward') or None,
                             "homepage_areas": "".join(render_area(a, i, home=True) for i, a in enumerate(data["research_areas"], 1)) or '<p class="note">Verified research areas will appear here.</p>',
                             "video_caption": e(site_settings.get("campus_video_caption", "")) or None,
                             "home_scope": render_scope(about_settings),
-                            "home_contact": render_about(about_settings)},
+                            "home_contact": render_about(about_settings, include_peer_review=True)},
             "design/research.html": {"research_areas": "".join(render_area(a, i) for i, a in enumerate(data["research_areas"], 1)) or '<p class="note">Verified research areas will appear here.</p>'},
             "design/media.html": {"media_list": "".join(render_media(item, {p["slug"]: p for p in data["people"]}) for item in data["media"])},
             "design/people.html": {"people_directory": render_people(data["people"], areas_by_id, data["publications"])},
