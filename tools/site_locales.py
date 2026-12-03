@@ -125,6 +125,33 @@ def decorate(source, english_url, language):
     return emphasize_center_name(source)
 
 
+def render_homepage_research_network(language: str) -> str:
+    """Show the editorial selection of current coauthor institutions, not formal partners."""
+    groups = (
+        ("United States", "Estados Unidos", ("University of California, Berkeley", "University of Chicago", "University of Michigan", "University of Arizona", "New York University", "San Diego State University", "University of Illinois Urbana-Champaign", "University of Notre Dame", "Sam Houston State University", "World Bank", "Siemens Healthineers (U.S.)",)),
+        ("Mexico", "México", ("Instituto Tecnológico Autónomo de México (ITAM)", "IPADE Business School", "Business Data Scientists",)),
+        ("Spain", "España", ("Universidad de Alcalá", "Universidad de Navarra", "Universidade de Vigo",)),
+        ("Brazil", "Brasil", ("Universidade Estadual do Oeste do Paraná (Unioeste)",)),
+        ("Peru", "Perú", ("Universidad de Piura",)),
+        ("India", "India", (("University of Chicago (India program)", "University of Chicago (programa en India)"),)),
+        ("International organization", "Organismo internacional", (("UNICEF Innocenti, Office of Strategy and Evidence (Florence, Italy)", "UNICEF Innocenti, Oficina de Estrategia y Evidencia (Florencia, Italia)"),)),
+    )
+    is_es = language == 'es'
+    heading = 'Colaboraciones en investigación' if is_es else 'Research collaborations'
+    intro = ('Colaboramos con investigadores de las siguientes instituciones.'
+             if is_es else 'We work with researchers affiliated with the institutions below.')
+    items = []
+    for country_en, country_es, institutions in groups:
+        country = country_es if is_es else country_en
+        names = ' · '.join(html.escape(org[int(is_es)] if isinstance(org, tuple) else org)
+                           for org in institutions)
+        items.append(f'<li><h3>{html.escape(country)}</h3><p>{names}</p></li>')
+    return ('<section class="home-section" id="research-collaborations" aria-labelledby="research-collaborations-heading">'
+            '<div class="wrap"><div class="section-intro">'
+            f'<h2 id="research-collaborations-heading">{heading}</h2><p>{intro}</p></div>'
+            f'<ul class="seminar-proposal-types">{"".join(items)}</ul></div></section>')
+
+
 def generate_languages(site: Path, data, settings, about, sheet_feed=None, seminar_spanish=None):
     style_version = hashlib.sha256((site / 'design/site-concept.css').read_bytes()).hexdigest()[:12]
     ui = json.loads((ROOT / 'content/settings/interface-es.json').read_text())
@@ -338,6 +365,12 @@ def generate_languages(site: Path, data, settings, about, sheet_feed=None, semin
             for row in credits.values():
                 translated = translated.replace('<h2>' + html.escape(row['title']) + '</h2>', '<h2>' + html.escape(row['title_es']) + '</h2>')
         translated = localize_markup(translated, pairs)
+        if rel in {'index.html', 'design/homepage-concept.html'}:
+            contact_section = '<section class="home-section home-contact">'
+            if contact_section not in source or contact_section not in translated:
+                raise LocaleError('Missing homepage Collaboration section')
+            source = source.replace(contact_section, render_homepage_research_network('en') + contact_section, 1)
+            translated = translated.replace(contact_section, render_homepage_research_network('es') + contact_section, 1)
         if rel.endswith('seminars.html') and seminar_spanish:
             for slot, markup in seminar_spanish.items():
                 start = '<!-- CMS_SLOT:' + slot + ':START -->'
