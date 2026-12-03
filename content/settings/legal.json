@@ -89,8 +89,8 @@
         {
           "heading": "Video and linked services",
           "heading_es": "Video y servicios enlazados",
-          "body": "The campus video connects to YouTube only after you press play. It uses the youtube-nocookie.com player; playing it still connects to Google and may involve processing under Google’s privacy policy. Google Forms, Apple Podcasts, publishers, and repositories open when you follow their links.",
-          "body_es": "El video del campus se conecta a YouTube solo después de pulsar reproducir. Utiliza el reproductor youtube-nocookie.com; reproducirlo sí conecta con Google y puede implicar tratamiento conforme a su política de privacidad. Google Forms, Apple Podcasts, editoriales y repositorios se abren al seguir sus enlaces.",
+          "body": "The homepage may load YouTube’s privacy-enhanced player (youtube-nocookie.com) when you open it, before you press Play. If your browser allows autoplay, the video starts muted. You can unmute or pause it in the player. Loading or playing the video connects to Google, which may process data under its privacy policy. Google Forms, Apple Podcasts, publishers, and repositories open when you follow their links.",
+          "body_es": "La página principal puede cargar el reproductor de YouTube en modo de privacidad mejorada (youtube-nocookie.com) al abrirse, antes de que pulses reproducir. Si tu navegador permite la reproducción automática, el video comienza sin sonido. Puedes activarlo o pausar el video en el reproductor. Al cargarse o reproducirse, el reproductor se conecta con Google, que puede tratar datos según su política de privacidad. Google Forms, Apple Podcasts, editoriales y repositorios se abren al seguir sus enlaces.",
           "links": [
             {
               "label": "Google privacy policy",
