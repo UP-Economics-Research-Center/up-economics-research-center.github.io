@@ -128,25 +128,24 @@ def decorate(source, english_url, language):
 def render_homepage_research_network(language: str) -> str:
     """Show the editorial selection of current coauthor institutions, not formal partners."""
     groups = (
-        ("United States", "Estados Unidos", ("University of California, Berkeley", "University of Chicago", "University of Michigan", "University of Arizona", "New York University", "San Diego State University", "University of Illinois Urbana-Champaign", "University of Notre Dame", "Sam Houston State University", "World Bank", "Siemens Healthineers (U.S.)",)),
+        ("United States", "Estados Unidos", ("University of California, Berkeley", "University of Chicago", "Harvard University", "University of Michigan", "University of Arizona", "New York University", "San Diego State University", "University of Illinois Urbana-Champaign", "University of Notre Dame", "Sam Houston State University",)),
         ("Mexico", "México", ("Instituto Tecnológico Autónomo de México (ITAM)", "IPADE Business School", "Business Data Scientists",)),
         ("Spain", "España", ("Universidad de Alcalá", "Universidad de Navarra", "Universidade de Vigo",)),
         ("Brazil", "Brasil", ("Universidade Estadual do Oeste do Paraná (Unioeste)",)),
         ("Peru", "Perú", ("Universidad de Piura",)),
-        ("India", "India", (("University of Chicago (India program)", "University of Chicago (programa en India)"),)),
-        ("International organization", "Organismo internacional", (("UNICEF Innocenti, Office of Strategy and Evidence (Florence, Italy)", "UNICEF Innocenti, Oficina de Estrategia y Evidencia (Florencia, Italia)"),)),
+        ("International organizations", "Organismos internacionales", (("World Bank", "Banco Mundial"), ("UNICEF Innocenti, Office of Strategy and Evidence", "UNICEF Innocenti, Oficina de Estrategia y Evidencia"),)),
     )
     is_es = language == 'es'
     heading = 'Colaboraciones en investigación' if is_es else 'Research collaborations'
-    intro = ('Colaboramos con investigadores de las siguientes instituciones.'
-             if is_es else 'We work with researchers affiliated with the institutions below.')
+    intro = ('Nuestra red de investigación abarca las siguientes instituciones.'
+             if is_es else 'Our research network spans the institutions below.')
     items = []
     for country_en, country_es, institutions in groups:
         country = country_es if is_es else country_en
         names = ' · '.join(html.escape(org[int(is_es)] if isinstance(org, tuple) else org)
                            for org in institutions)
         items.append(f'<li><h3>{html.escape(country)}</h3><p>{names}</p></li>')
-    return ('<section class="home-section" id="research-collaborations" aria-labelledby="research-collaborations-heading">'
+    return ('<section class="home-section home-contact" id="research-collaborations" aria-labelledby="research-collaborations-heading">'
             '<div class="wrap"><div class="section-intro">'
             f'<h2 id="research-collaborations-heading">{heading}</h2><p>{intro}</p></div>'
             f'<ul class="seminar-proposal-types">{"".join(items)}</ul></div></section>')
