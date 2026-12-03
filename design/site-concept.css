@@ -1392,3 +1392,11 @@ button,input,select,textarea,.button,.text-link,.filter-field,.filters label,
  .seminar-presentation .seminar-logistics{margin-top:8px}
  .seminar-agenda .seminar-record{gap:6px}
 }
+
+/* Homepage collaboration and seminar page hierarchy. */
+.home-section.home-contact{padding-top:0}
+.home-section:has(+ .home-contact){padding-bottom:clamp(18px,3vw,36px)}
+.home-contact .peer-review{margin-top:24px}
+.home-contact .peer-review h3{margin:0 0 10px;color:#000;font-size:clamp(24px,2.4vw,32px);font-weight:700;line-height:1.2}
+.seminar-content .seminar-page-order{margin-top:0;gap:clamp(32px,4vw,56px)}
+.seminar-page .seminar-page-order>.seminar-proposals{margin-top:0}
