@@ -128,7 +128,7 @@ def decorate(source, english_url, language):
 def render_homepage_research_network(language: str) -> str:
     """Show the editorial selection of current coauthor institutions, not formal partners."""
     groups = (
-        ("United States", "Estados Unidos", ("University of California, Berkeley", "University of Chicago", "Harvard University", "University of Michigan", "University of Arizona", "New York University", "San Diego State University", "University of Illinois Urbana-Champaign", "University of Notre Dame", "Sam Houston State University",)),
+        ("United States", "Estados Unidos", ("Harvard University", "Johns Hopkins University", "University of California, Berkeley", "University of Chicago", "University of Michigan", "New York University", "University of Illinois Urbana-Champaign", "University of Notre Dame", "University of Arizona", "San Diego State University", "Sam Houston State University",)),
         ("Mexico", "México", ("IPADE Business School", "Instituto Tecnológico Autónomo de México (ITAM)",)),
         ("Spain", "España", ("Universidad de Navarra", "Universidad de Alcalá", "Universidade de Vigo",)),
         ("Brazil", "Brasil", ("Universidade Estadual do Oeste do Paraná (Unioeste)",)),
@@ -140,8 +140,8 @@ def render_homepage_research_network(language: str) -> str:
     intro = ('Nuestro equipo de investigación trabaja con colegas de las siguientes instituciones.'
              if is_es else 'Our researchers work with colleagues at the institutions below.')
     location_by_pin = {
-        18: ('Washington, D.C. (headquarters)', 'Washington, D. C. (sede central)'),
-        19: ('Florence, Italy', 'Florencia, Italia'),
+        19: ('Washington, D.C. (headquarters)', 'Washington, D. C. (sede central)'),
+        20: ('Florence, Italy', 'Florencia, Italia'),
     }
     items = []
     pin = 0
@@ -159,8 +159,8 @@ def render_homepage_research_network(language: str) -> str:
         items.append(
             f'<section><h3>{html.escape(country)}</h3><ol start="{start}" class="{klass}">{"".join(rows)}</ol></section>'
         )
-    if pin != 19:
-        raise LocaleError('The coauthor map must match its 19 numbered key entries')
+    if pin != 20:
+        raise LocaleError('The coauthor map must match its 20 numbered key entries')
     map_alt = ('Mapa de América y Europa con marcadores numerados que corresponden a las instituciones de la lista.'
                if is_es else 'Map of the Americas and Europe with numbered pins matching the institutions in the key.')
     return ('<section class="home-section home-contact" id="research-collaborations" aria-labelledby="research-collaborations-heading">'
@@ -178,7 +178,7 @@ ERC_RESEARCH_MAP_STYLE = """<style>
 #research-collaborations .erc-map-key section+section{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}
 #research-collaborations .erc-map-key h3{color:var(--wine);font-family:var(--serif);font-weight:var(--type-regular);font-size:clamp(20px,1.55vw,26px);line-height:1.15;margin:0 0 8px}
 #research-collaborations .erc-map-key ol{list-style:none;padding:0;margin:0;display:grid;gap:5px 12px}
-#research-collaborations .erc-map-key .erc-map-us{grid-auto-flow:column;grid-template-rows:repeat(5,auto);grid-template-columns:repeat(2,minmax(0,1fr))}
+#research-collaborations .erc-map-key .erc-map-us{grid-auto-flow:column;grid-template-rows:repeat(6,auto);grid-template-columns:repeat(2,minmax(0,1fr))}
 #research-collaborations .erc-map-key .erc-map-spain{grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:repeat(2,minmax(0,1fr))}
 #research-collaborations .erc-map-key li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;font-size:clamp(14px,1.12vw,16px);line-height:1.32;overflow-wrap:anywhere}
 #research-collaborations .erc-map-pin{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--wine);color:#fff;font-size:11px;font-weight:700;line-height:1}
