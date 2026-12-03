@@ -796,7 +796,7 @@ def build() -> None:
         public_design.mkdir()
         public_files = (
             "about.html", "homepage-concept.html", "news.html", "people.html",
-            "publications.html", "research-area.html", "research.html", "seminars.html",
+            "annual-conference.html", "publications.html", "research-area.html", "research.html", "seminars.html",
             "media.html", "privacy-preferences.js", "site-motion.js", "publication-recency.js", "seminars.js", "campus-video.js", "language.js", "mobile-navigation.js", "research-people.js", "publications.js", "news.js", "site-concept.css",
         )
         for relative in public_files:
@@ -914,7 +914,7 @@ def build() -> None:
 
         # Publish visitor-facing section pages at the repository root. Keep
         # styles, scripts, and media in design/ as implementation assets.
-        route_pages = ("about", "news", "people", "publications", "research-area", "research", "seminars", "media")
+        route_pages = ("about", "news", "people", "publications", "research-area", "research", "seminars", "media", "annual-conference")
         for name in route_pages:
             source = (site / "design" / f"{name}.html").read_text(encoding="utf-8")
             source = source.replace('href="site-concept.css"', 'href="/design/site-concept.css"')
