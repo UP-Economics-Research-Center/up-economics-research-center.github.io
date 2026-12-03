@@ -129,7 +129,7 @@ def render_homepage_research_network(language: str) -> str:
     """Show the editorial selection of current coauthor institutions, not formal partners."""
     groups = (
         ("United States", "Estados Unidos", ("University of California, Berkeley", "University of Chicago", "Harvard University", "University of Michigan", "University of Arizona", "New York University", "San Diego State University", "University of Illinois Urbana-Champaign", "University of Notre Dame", "Sam Houston State University",)),
-        ("Mexico", "México", ("Instituto Tecnológico Autónomo de México (ITAM)", "IPADE Business School", "Business Data Scientists",)),
+        ("Mexico", "México", ("Instituto Tecnológico Autónomo de México (ITAM)", "IPADE Business School",)),
         ("Spain", "España", ("Universidad de Alcalá", "Universidad de Navarra", "Universidade de Vigo",)),
         ("Brazil", "Brasil", ("Universidade Estadual do Oeste do Paraná (Unioeste)",)),
         ("Peru", "Perú", ("Universidad de Piura",)),
@@ -137,8 +137,8 @@ def render_homepage_research_network(language: str) -> str:
     )
     is_es = language == 'es'
     heading = 'Colaboraciones en investigación' if is_es else 'Research collaborations'
-    intro = ('Nuestra red de investigación abarca las siguientes instituciones.'
-             if is_es else 'Our research network spans the institutions below.')
+    intro = ('Nuestro equipo de investigación trabaja con colegas de las siguientes instituciones.'
+             if is_es else 'Our researchers work with colleagues at the institutions below.')
     items = []
     for country_en, country_es, institutions in groups:
         country = country_es if is_es else country_en
