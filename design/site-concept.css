@@ -927,6 +927,15 @@ footer{padding-top:48px;padding-bottom:28px}
 .seminar-proposal-types li{border-top:0;border-left:1px solid var(--line);padding:0 0 0 20px}
 .seminar-proposal-types h3{font-size:21px;margin-bottom:12px}
 .seminar-proposal-types p{font-size:17px;line-height:1.6}
+.conference-hero-details{display:grid;gap:12px}
+.conference-logos{display:flex;align-items:center;gap:clamp(6px,1vw,14px);width:fit-content;max-width:100%;mix-blend-mode:darken}
+.conference-logos img{display:block;min-width:0;height:auto}
+/* Size the visible artwork independently because the PNGs have different white margins. */
+.conference-logo--up{width:clamp(166px,50vw,224px)}
+.conference-logo--ipade{width:clamp(96px,24vw,110px)}
+@media(forced-colors:active){
+ .conference-logos{mix-blend-mode:normal}
+}
 /* Shared hover feedback; scroll entrances are managed by site-motion.js. */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .research-page .research-row:hover{transform:none;background:#f1ecee}
