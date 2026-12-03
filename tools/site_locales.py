@@ -220,6 +220,9 @@ def generate_languages(site: Path, data, settings, about, sheet_feed=None, semin
         raise LocaleError('Legal approval needs a reviewer and review date.')
     pairs = dict(ui)
     pairs['Conference'] = 'Conferencia'
+    pairs['Annual economics research conference, August 2027 (proposed).'] = (
+        'Conferencia anual de investigación económica, agosto de 2027 (fecha tentativa).'
+    )
     # The title is editorial content, so translate the action rather than matching
     # a single hard-coded title in the interface dictionary.
     if settings.get('campus_video_title'):
@@ -270,9 +273,27 @@ def generate_languages(site: Path, data, settings, about, sheet_feed=None, semin
         target = site / 'es' / file.name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(spanish(json.loads(file.read_text())), ensure_ascii=False) + '\n')
-    search = json.loads((site / 'search-index.json').read_text())
+    search_path = site / 'search-index.json'
+    search = json.loads(search_path.read_text())
+    search.append({
+        'name': 'Conference',
+        'description': 'Annual economics research conference, August 2027 (proposed).',
+        'keywords': 'UP IPADE agenda conferencia anual agosto 2027 encuentros congresos call for presentations',
+        'url': '/annual-conference.html',
+        'group': 'Section',
+    })
     es_data = {key: spanish(value) for key, value in data.items()}
-    for row in search:
+    def compact_search_results(rows):
+        # Keep the full text searchable, but avoid showing entire bios and abstracts.
+        for row in rows:
+            description = ' '.join(row['description'].split())
+            if len(description) > 180:
+                row['keywords'] += ' ' + description
+                description = description[:180].rsplit(' ', 1)[0].rstrip(' ,.;:') + '…'
+            row['description'] = description
+
+    spanish_search = [row.copy() for row in search]
+    for row in spanish_search:
         row.update(name=pairs.get(row['name'], row['name']), description=pairs.get(row['description'], row['description']), url=spanish_url(row['url']), group=pairs.get(row['group'], row['group']))
         for person in es_data['people']:
             if row['url'].endswith('/people.html#' + person['slug']):
@@ -289,7 +310,9 @@ def generate_languages(site: Path, data, settings, about, sheet_feed=None, semin
                 if row['url'].endswith('/seminars.html#' + talk['id']):
                     row['name'] = talk.get('title_es') or talk.get('title_en') or talk.get('speaker', '')
                     row['description'] = talk.get('description_es') or talk.get('description_en') or talk.get('details_es') or talk.get('details_en') or talk.get('institution', '')
-    (site / 'es/search-index.json').write_text(json.dumps(search, ensure_ascii=False) + '\n')
+    for target, rows in ((search_path, search), (site / 'es/search-index.json', spanish_search)):
+        compact_search_results(rows)
+        target.write_text(json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     # Credit only media used in this build, and describe its actual display treatment.
     catalog = {row['path']: row for row in json.loads((ROOT / 'design/assets/research/photo-sources.json').read_text())}
     credits = {}
@@ -368,6 +391,11 @@ def generate_languages(site: Path, data, settings, about, sheet_feed=None, semin
     pairs['Version: ' + legal['version']] = 'Versión: ' + legal['version']
     for en, es in [('Privacy notice','Aviso de privacidad'),('Terms of use','Términos de uso'),('Storage and external services','Almacenamiento y servicios externos'),('Copyright and attribution','Derechos de autor y atribución'),('Legal information','Información legal')]:
         pairs[en] = es
+    # The conference uses the standard public header, with the same
+    # accessible search controls and mobile navigation as the homepage.
+    public_header = re.search(r'<header\b[^>]*>.*?</header>', (site / 'index.html').read_text(), flags=re.S)
+    if not public_header or 'id="site-search"' not in public_header[0]:
+        raise LocaleError('Missing shared public search header.')
     paths = [site / 'index.html' , *site.glob('*.html'), *site.glob('publications/*/index.html'), *site.glob('design/*.html')]
     for path in dict.fromkeys(paths):
         rel = path.relative_to(site).as_posix()
@@ -377,7 +405,12 @@ def generate_languages(site: Path, data, settings, about, sheet_feed=None, semin
         home_active = rel in {'index.html', 'design/homepage-concept.html'}
         home_state = ' class="active" aria-current="page"' if home_active else ''
         home_link = f'<a href="/"{home_state}>Home</a>'
-        conference_link = '<a href="/annual-conference.html">Conference</a>'
+        is_conference = rel in {'annual-conference.html', 'design/annual-conference.html'}
+        conference_state = ' class="active" aria-current="page"' if is_conference else ''
+        conference_link = f'<a href="/annual-conference.html"{conference_state}>Conference</a>'
+        if is_conference:
+            header = public_header[0].replace('class="active" aria-current="page"', 'class=""')
+            source = re.sub(r'<header\b[^>]*>.*?</header>', lambda match: header, source, count=1, flags=re.S)
         def update_header(header):
             links = re.sub(
                 r'<a\b[^>]*\bhref="(?:/|/design/|design/)?research\.html"[^>]*>Research</a>',
