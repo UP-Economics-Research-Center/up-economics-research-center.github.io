@@ -139,19 +139,56 @@ def render_homepage_research_network(language: str) -> str:
     heading = 'Colaboraciones en investigación' if is_es else 'Research collaborations'
     intro = ('Nuestro equipo de investigación trabaja con colegas de las siguientes instituciones.'
              if is_es else 'Our researchers work with colleagues at the institutions below.')
+    location_by_pin = {
+        18: ('Washington, D.C. (headquarters)', 'Washington, D. C. (sede central)'),
+        19: ('Florence, Italy', 'Florencia, Italia'),
+    }
     items = []
+    pin = 0
     for country_en, country_es, institutions in groups:
         country = country_es if is_es else country_en
-        names = ' · '.join(html.escape(org[int(is_es)] if isinstance(org, tuple) else org)
-                           for org in institutions)
-        items.append(f'<li><h3>{html.escape(country)}</h3><p>{names}</p></li>')
+        rows = []
+        start = pin + 1
+        for org in institutions:
+            pin += 1
+            name = html.escape(org[int(is_es)] if isinstance(org, tuple) else org)
+            location = location_by_pin.get(pin)
+            location_html = f'<small>{html.escape(location[int(is_es)])}</small>' if location else ''
+            rows.append(f'<li><span class="erc-map-pin">{pin}</span><span>{name}{location_html}</span></li>')
+        klass = 'erc-map-us' if start == 1 else ''
+        items.append(
+            f'<section><h3>{html.escape(country)}</h3><ol start="{start}" class="{klass}">{"".join(rows)}</ol></section>'
+        )
+    if pin != 19:
+        raise LocaleError('The coauthor map must match its 19 numbered key entries')
+    map_alt = ('Mapa de América y Europa con marcadores numerados que corresponden a las instituciones de la lista.'
+               if is_es else 'Map of the Americas and Europe with numbered pins matching the institutions in the key.')
     return ('<section class="home-section home-contact" id="research-collaborations" aria-labelledby="research-collaborations-heading">'
             '<div class="wrap"><div class="section-intro">'
             f'<h2 id="research-collaborations-heading">{heading}</h2><p>{intro}</p></div>'
-            f'<ul class="seminar-proposal-types">{"".join(items)}</ul></div></section>')
+            '<div class="erc-map-layout">'
+            f'<img class="erc-map-image" src="/design/assets/research-collaborations-map.svg" width="910" height="687" loading="lazy" decoding="async" alt="{map_alt}">'
+            f'<div class="erc-map-key">{"".join(items)}</div></div></div></section>')
+
+
+ERC_RESEARCH_MAP_STYLE = """<style>
+#research-collaborations .erc-map-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(20px,3vw,42px);align-items:start}
+#research-collaborations .erc-map-image{width:100%;height:auto;display:block}
+#research-collaborations .erc-map-key section+section{border-top:1px solid var(--line);margin-top:10px;padding-top:9px}
+#research-collaborations .erc-map-key h3{color:var(--wine);font-family:var(--serif);font-weight:var(--type-regular);font-size:clamp(20px,1.55vw,26px);line-height:1.15;margin:0 0 8px}
+#research-collaborations .erc-map-key ol{list-style:none;padding:0;margin:0;display:grid;gap:5px 12px}
+#research-collaborations .erc-map-key .erc-map-us{grid-auto-flow:column;grid-template-rows:repeat(5,auto);grid-template-columns:repeat(2,minmax(0,1fr))}
+#research-collaborations .erc-map-key li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;font-size:clamp(14px,1.12vw,16px);line-height:1.32;overflow-wrap:anywhere}
+#research-collaborations .erc-map-pin{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--wine);color:#fff;font-size:11px;font-weight:700;line-height:1}
+#research-collaborations .erc-map-key small{display:block;color:var(--muted);font-size:0.87em;margin-top:1px}
+@media(max-width:880px){#research-collaborations .erc-map-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#research-collaborations .erc-map-key .erc-map-us{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none}}
+</style>"""
 
 
 def generate_languages(site: Path, data, settings, about, sheet_feed=None, seminar_spanish=None):
+    map_asset = 'research-collaborations-map.svg'
+    (site / 'design' / 'assets' / map_asset).write_bytes((ROOT / 'tools' / map_asset).read_bytes())
     style_version = hashlib.sha256((site / 'design/site-concept.css').read_bytes()).hexdigest()[:12]
     ui = json.loads((ROOT / 'content/settings/interface-es.json').read_text())
     legal = json.loads((ROOT / 'content/settings/legal.json').read_text())
@@ -365,6 +402,8 @@ def generate_languages(site: Path, data, settings, about, sheet_feed=None, semin
                 translated = translated.replace('<h2>' + html.escape(row['title']) + '</h2>', '<h2>' + html.escape(row['title_es']) + '</h2>')
         translated = localize_markup(translated, pairs)
         if rel in {'index.html', 'design/homepage-concept.html'}:
+            source = source.replace('</head>', ERC_RESEARCH_MAP_STYLE + '</head>', 1)
+            translated = translated.replace('</head>', ERC_RESEARCH_MAP_STYLE + '</head>', 1)
             contact_section = '<section class="home-section home-contact">'
             if contact_section not in source or contact_section not in translated:
                 raise LocaleError('Missing homepage Collaboration section')
