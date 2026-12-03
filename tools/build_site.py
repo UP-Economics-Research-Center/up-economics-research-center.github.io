@@ -489,25 +489,25 @@ def render_presentation(item: dict, language: str, day: str) -> str:
                 body += '<p class="note"><span>Available in the original language</span></p>'
             body += seminar_content(value, content_language, "p", "seminar-" + field)
     time = seminar_content(item["time"] + " · CDMX", "es") if item.get("time") else '<span>To be confirmed</span>'
-    body += f'<p class="seminar-time"><span>Time</span>: {time}</p>'
+    logistics = f'<p class="seminar-time"><span>Time</span>: {time}</p>'
     if item.get("duration"):
-        body += f'<p class="seminar-duration"><span>Duration</span>: {item["duration"]} min</p>'
+        logistics += f'<p class="seminar-duration"><span>Duration</span>: {item["duration"]} min</p>'
     mode = {"in_person": "In person", "online": "Online", "hybrid": "Hybrid"}.get(item.get("format"), "To be confirmed")
-    body += f'<p class="seminar-participation"><span>Format</span>: <span>{mode}</span></p>'
+    logistics += f'<p class="seminar-participation"><span>Format</span>: <span>{mode}</span></p>'
     location = " · ".join(item[key] for key in ("location", "campus") if item.get(key))
     if location or item.get("format") in {"in_person", "hybrid"}:
         location_html = seminar_content(location, "es") if location else '<span>To be confirmed</span>'
-        body += f'<p class="seminar-location"><span>Location</span>: {location_html}</p>'
+        logistics += f'<p class="seminar-location"><span>Location</span>: {location_html}</p>'
     links = " ".join(external_anchor(item[key], label) for key, label in (("online_url", "Join online"), ("rsvp_url", "Register / RSVP"), ("material_url", "View material")) if item.get(key))
     if links:
-        body += f'<p class="seminar-links">{links}</p>'
+        logistics += f'<p class="seminar-links">{links}</p>'
     event = calendar_event(day, item, language)
     if event:
-        body += (
+        logistics += (
             f'<p class="seminar-calendar"><a class="text-link" href="{e(google_calendar_url(event, language))}" target="_blank" rel="noopener noreferrer">'
             '<span>Add to Google Calendar</span></a></p>'
         )
-    return f'<section class="seminar-presentation" id="{e(item["id"])}">{body}</section>'
+    return f'<section class="seminar-presentation" id="{e(item["id"])}"><div class="seminar-summary">{body}</div><div class="seminar-logistics">{logistics}</div></section>'
 
 
 def render_sheet_seminar(item: dict, language="en") -> str:
