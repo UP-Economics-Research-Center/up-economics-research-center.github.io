@@ -7,7 +7,7 @@ The **private, standalone Google Apps Script** requests deployment when someone
 edits **Archivo**, with a 30-minute Google timer as a safety net for imports/API
 edits and bursts of edits. GitHub still validates and publishes the site.
 
-## Current status — 24 November 2026 (UTC)
+## GitHub App migration — 24 November 2026 (UTC)
 
 - Both triggers are installed under the institutional Google account; failure
   notifications are **Notify me immediately**.
@@ -17,8 +17,8 @@ edits and bursts of edits. GitHub still validates and publishes the site.
   registered under UP-Economics-Research-Center and installed as `185404009` on
   **only this repository**. Its only permissions are Actions read/write and
   mandatory metadata read. Webhooks and user authorization are disabled.
-- The three app properties are saved privately, and the running source matches
-  `tools/seminar_refresh.gs`. The earlier browser-extension blocker was resolved.
+- The three app properties were saved privately, and the running source was
+  verified against the repository at the time of migration.
 - The former **UP ERC seminar refresh** personal token was revoked, and its
   `GITHUB_ACTIONS_TOKEN` property was removed. App-triggered deployment succeeded
   both before and after retirement; no annual personal-token renewal remains.
@@ -90,6 +90,18 @@ approved presentations and reload the website after deployment. Edits within one
 minute are coalesced; the timer catches any change missed by that short window.
 Invalid published content still retains the previous valid schedule and requires
 correcting the row reported in Actions. Do not uncheck unrelated presentations.
+
+## Updating the existing Google script
+
+1. Open **UP ERC seminar refresh** from the [Apps Script trigger list](https://script.google.com/home/triggers) under the account that installed its triggers. In **Editor**, replace `Code.gs` with the current [`tools/seminar_refresh.gs`](../tools/seminar_refresh.gs) and save. The existing triggers use the saved source and keep their notification settings.
+2. Select **requestSeminarRefresh** and click **Run**. The execution log should say GitHub accepted the request. In GitHub Actions, verify a new **main** run by `up-erc-seminar-refresh[bot]`, a **fresh** import and a successful Pages deployment.
+3. Check **Triggers** for the existing spreadsheet edit trigger and 30-minute timer. Use **Executions** to diagnose warnings from individual requests.
+
+For temporary network errors such as `Address unavailable`, HTTP 408 and GitHub 5xx responses, the script waits 5 seconds and then 15 seconds between retries. Both calls share a two-minute window for starting retries. A request already underway can finish after the window. If GitHub accepts a dispatch but the reply is lost, a retry may queue another equivalent deployment. The Pages workflow serializes deployments.
+
+When an automatic request exhausts its retries, the script logs the issue and the next edit or timer can try again. If requests are still failing 90 minutes after the first exhausted request, the next failure raises an alert. A continuing outage raises another alert at most once per 24 hours. An accepted dispatch clears the outage record. Manual runs report exhausted retries immediately, and unexpected errors such as invalid credentials still surface immediately. Check GitHub Actions separately for import and deployment failures.
+
+The retry update went live on 3 December 2026. Both existing triggers were verified in Apps Script. The first manual run completed successfully and published a fresh feed at 01:53 Mexico City time. [GitHub Actions run 47061661467](https://github.com/UP-Economics-Research-Center/up-economics-research-center.github.io/actions/runs/47061661467).
 
 ## Operational limits and ownership
 
