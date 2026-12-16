@@ -423,9 +423,12 @@ def generate_languages(site: Path, data, settings, about, sheet_feed=None, semin
                 links,
             )
         source = re.sub(r'<header\b[^>]*>.*?</header>', update_header, source, count=1, flags=re.S)
-        footer = ('<div class="footer-bottom"><span>' + html.escape(settings['university']) + ' · ' + html.escape(settings['center_name']) + '</span><span>' + html.escape(settings.get('footer_note', '')) + '</span></div>')
+        footer = ('<div class="footer-bottom"><span>' + html.escape(settings['university']) + ' · ' + html.escape(settings['center_name']) + '</span>')
+        if settings.get('footer_note'):
+            footer += '<span>' + html.escape(settings['footer_note']) + '</span>'
         if settings.get('faculty_portal_url'):
-            footer = footer.removesuffix('</div>') + '<a href="' + html.escape(settings['faculty_portal_url'], quote=True) + '" target="_blank" rel="noopener noreferrer">UP ERC Faculty Portal (Log in)</a></div>'
+            footer += '<a href="' + html.escape(settings['faculty_portal_url'], quote=True) + '" target="_blank" rel="noopener noreferrer">UP ERC Faculty Portal (Log in)</a>'
+        footer += '</div>'
         source = re.sub(r'<div class="footer-bottom">.*?</div>', lambda match: footer, source, flags=re.S)
         source = re.sub(r'<a class="nav-cta"[^>]*>Contact</a>', '', source)
         source = re.sub(r'(src|href)="(?:/|design/)?(assets/[^"]+)"', r'\1="/design/\2"', source)

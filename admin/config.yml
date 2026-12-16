@@ -96,7 +96,7 @@ collections:
       name: footer_note
       widget: string
       required: false
-      hint: Preserve the design-preview note until the Center approves final copy.
+      hint: Leave both footer notes blank to hide the note in both languages.
     - label: Footer note — Spanish
       name: footer_note_es
       widget: string
