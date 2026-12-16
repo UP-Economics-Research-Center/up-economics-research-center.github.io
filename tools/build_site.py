@@ -489,11 +489,14 @@ def render_presentation(item: dict, language: str, day: str) -> str:
                 body += '<p class="note"><span>Available in the original language</span></p>'
             body += seminar_content(value, content_language, "p", "seminar-" + field)
     time = seminar_content(item["time"] + " · CDMX", "es") if item.get("time") else '<span>To be confirmed</span>'
-    logistics = f'<p class="seminar-time"><span>Time</span>: {time}</p>'
+    logistics = '<div class="seminar-meta">'
+    time_label = "" if item.get("time") else "<span>Time</span>: "
+    logistics += f'<p class="seminar-time">{time_label}{time}</p>'
     if item.get("duration"):
-        logistics += f'<p class="seminar-duration"><span>Duration</span>: {item["duration"]} min</p>'
+        logistics += f'<p class="seminar-duration">{item["duration"]} min</p>'
     mode = {"in_person": "In person", "online": "Online", "hybrid": "Hybrid"}.get(item.get("format"), "To be confirmed")
-    logistics += f'<p class="seminar-participation"><span>Format</span>: <span>{mode}</span></p>'
+    mode_label = "<span>Format</span>: " if mode == "To be confirmed" else ""
+    logistics += f'<p class="seminar-participation">{mode_label}<span>{mode}</span></p></div>'
     location = " · ".join(item[key] for key in ("location", "campus") if item.get(key))
     if location or item.get("format") in {"in_person", "hybrid"}:
         location_html = seminar_content(location, "es") if location else '<span>To be confirmed</span>'
@@ -532,21 +535,21 @@ def render_seminar_subscription(language: str) -> str:
     url = SITE_URL + subscription_path(language)
     app_url = "webcal://" + url.removeprefix("https://")
     return (
-        '<details class="seminar-subscription">'
-        '<summary class="button"><span>Subscribe to the seminar calendar</span>'
-        '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none">'
-        '<path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5"/></svg></summary>'
-        '<div class="seminar-subscription-options">'
-        '<p>Upcoming and newly announced seminars appear as your calendar syncs.</p>'
-        f'<p><a href="{e(app_url)}">Open in your calendar app</a></p>'
-        '<label class="filter-field" for="seminar-subscription-url">Calendar subscription link</label>'
-        '<div class="seminar-subscription-copy">'
-        f'<input id="seminar-subscription-url" type="url" readonly value="{e(url)}">'
-        '<button type="button" class="button" data-copy-calendar hidden>Copy link</button></div>'
-        '<span role="status" class="seminar-subscription-status" data-copy-calendar-status></span>'
-        '<p><a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener noreferrer">Open Google Calendar on a computer</a>'
-        ' <span>and paste the link in From URL. In Outlook on the web, use Add calendar → Subscribe from web.</span></p>'
-        '</div></details>'
+        '<div class="seminar-subscription">'
+        '<div class="seminar-subscription-actions">'
+        f'<a class="button" href="{e(app_url)}">'
+        '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">'
+        '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>'
+        '<span>Subscribe to calendar</span></a>'
+        '<button type="button" data-copy-calendar hidden>Copy link</button></div>'
+        '<div data-calendar-manual>'
+        '<label for="seminar-subscription-url">Calendar subscription link</label>'
+        f'<input id="seminar-subscription-url" type="url" readonly value="{e(url)}"></div>'
+        '<span role="status" data-copy-calendar-status></span>'
+        '<p data-calendar-help><span>Paste the link in</span> '
+        '<a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener noreferrer">Google Calendar</a> '
+        '<span>(desktop, From URL) or Outlook (Subscribe from web).</span></p>'
+        '</div>'
     )
 
 

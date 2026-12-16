@@ -75,7 +75,10 @@
     message.textContent = text('May we measure visits and page performance with optional Cloudflare analytics?', '¿Podemos medir las visitas y el rendimiento con analítica opcional de Cloudflare?');
     const options = document.createElement('div'); options.className = 'privacy-actions';
     options.append(button(acceptLabel, () => save('accepted')), button(rejectLabel, () => save('rejected')), button(text('Preferences', 'Preferencias'), open));
-    banner.append(message, options); document.body.append(banner);
+    banner.append(message, options);
+    const main = document.querySelector('main');
+    if (main) main.before(banner);
+    else document.body.append(banner);
   }
   if (choice === 'accepted') load();
 })();

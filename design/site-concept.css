@@ -896,20 +896,20 @@ footer{padding-top:48px;padding-bottom:28px}
 .seminar-information>h2{font-size:32px;margin-bottom:24px}
 .seminar-overview{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:start}
 .seminar-information p{font-size:19px;line-height:1.65;margin-bottom:18px}
-.seminar-subscription summary{max-width:100%;padding:12px 16px;gap:10px;cursor:pointer;list-style:none}
-.seminar-subscription summary::-webkit-details-marker{display:none}
-.seminar-subscription summary svg{flex:none}
-.seminar-subscription[open] summary svg{transform:rotate(180deg)}
-.seminar-subscription-options{margin-top:16px;max-width:60ch}
-.seminar-subscription-options p{font-size:16px;margin:0 0 10px}
-.seminar-subscription-options p:last-child{margin:12px 0 0}
-.seminar-subscription-options a{display:inline-flex;align-items:center;min-height:44px}
-.seminar-subscription-copy{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.seminar-subscription-copy input{flex:1 1 220px;min-width:0;max-width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--control-border);border-radius:var(--control-radius);font:inherit}
-.seminar-subscription-copy button{padding:8px 12px;min-height:44px}
-.seminar-subscription-copy button[hidden]{display:none}
-.seminar-subscription-status{font-size:15px}
-.seminar-schedule{background:var(--paper);padding:28px 32px;border-left:1px solid var(--wine)}
+.seminar-overview>div{min-width:0}
+.seminar-subscription-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px}
+.seminar-subscription-actions .button{max-width:100%;min-height:48px;padding:10px 16px;gap:10px;text-align:center}
+.seminar-subscription-actions svg{flex:none}
+.seminar-subscription-actions button{min-height:44px;padding:0;border:0;background:none;color:var(--wine);font:inherit;font-size:17px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.seminar-subscription-actions button:active{color:var(--red-dark)}
+.seminar-subscription-actions :focus-visible{outline:2px solid var(--wine);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.seminar-subscription-actions button:hover{color:var(--red-dark);text-decoration-thickness:2px}}
+.seminar-subscription input{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--control-border);border-radius:var(--control-radius);font:inherit;margin:4px 0 12px}
+.seminar-subscription [data-calendar-manual],.seminar-subscription [role=status]:not(:empty){display:block;margin-top:12px}
+.seminar-subscription [role=status]{color:var(--wine);font-weight:600}
+.seminar-subscription [data-calendar-help]{font-size:16px;line-height:1.5;margin:4px 0 0;max-width:55ch}
+@media(max-width:480px){.seminar-subscription-actions{justify-content:center}.seminar-subscription-actions .button{width:100%}}
+.seminar-schedule{background:var(--paper);padding:24px 28px}
 .seminar-schedule h3{font-size:22px;line-height:1.3;margin-bottom:16px;}
 .seminar-schedule p{font-size:17px;line-height:1.65}
 .seminar-schedule p:last-child{margin-bottom:0;font-size:15px;color:var(--muted)}
@@ -1265,7 +1265,7 @@ main .person-topics a:hover{text-decoration:none}
 
 /* Optional analytics choices share the site's quiet, accessible controls. */
 .privacy-banner,.privacy-preferences{padding:24px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 32px #24212618;font-size:16px;line-height:1.5}
-.privacy-banner{position:fixed;z-index:40;bottom:20px;left:20px;right:20px;max-width:760px;margin-inline:auto}
+.privacy-banner{position:fixed;z-index:40;bottom:20px;left:20px;right:20px;max-width:760px;margin-inline:auto;max-height:calc(100dvh - 40px);overflow:auto}
 .privacy-banner p{margin:0 0 16px}
 .privacy-preferences{width:min(600px,calc(100% - 40px));max-height:calc(100dvh - 40px);overflow:auto}
 .privacy-preferences::backdrop{background:#24212666}
@@ -1273,11 +1273,20 @@ main .person-topics a:hover{text-decoration:none}
 .privacy-preferences a{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
 .privacy-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .privacy-actions button{font:inherit;min-height:44px;padding:10px 16px;border:1px solid var(--wine);border-radius:3px;background:#fff;color:var(--wine);cursor:pointer}
-.privacy-actions button:hover{background:var(--paper)}
+@media(hover:hover) and (pointer:fine){.privacy-actions button:hover{background:var(--paper)}}
 .privacy-actions button:focus-visible,.privacy-manage:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .privacy-actions button:disabled{opacity:.55;cursor:default}
 .privacy-manage{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-align:left}
-@media(max-width:480px){.privacy-banner{left:12px;right:12px;bottom:12px;padding:18px}.privacy-actions{display:grid;grid-template-columns:minmax(0,1fr)}.privacy-actions button{width:100%}}
+@media(max-width:900px){
+ .privacy-banner{position:static;max-width:none;max-height:none;padding:14px max(20px,5vw);font-size:15px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+ .privacy-banner .privacy-actions{margin-top:10px}
+ .privacy-banner p{margin-bottom:0}
+}
+@media(max-width:480px){
+ .privacy-banner .privacy-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .privacy-banner button{padding:6px;line-height:1.25}
+ .privacy-banner button:last-child{grid-column:1/-1;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+ .privacy-actions{display:grid;grid-template-columns:minmax(0,1fr)}.privacy-actions button{width:100%}}
 
 /* Larger research publication previews, independent of description length. */
 .area-main .paper-row .paper-image{contain:none;align-self:start;width:min(300px,100%);height:auto;justify-self:end}
@@ -1365,11 +1374,19 @@ button,input,select,textarea,.button,.text-link,.filter-field,.filters label,
 .seminar-presentation p{overflow-wrap:anywhere;margin:0 0 12px}
 .seminar-presentation :is(.seminar-time,.seminar-duration,.seminar-participation,.seminar-location){margin:4px 0;line-height:1.5}
 .seminar-presentation :is(.seminar-description,.seminar-details){color:var(--ink)}
-.seminar-presentation .seminar-time{margin-top:16px;font-variant-numeric:tabular-nums}
+.seminar-meta{flex-basis:100%;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 20px;font-variant-numeric:tabular-nums}
+.seminar-presentation .seminar-meta p{margin:0}
+.seminar-presentation .seminar-calendar a,.seminar-presentation .seminar-links a{display:inline-flex;align-items:center;min-height:44px}
+.seminar-agenda .seminar-record[data-source=sheet]{padding-block:22px 16px}
+@media(max-width:800px){
+ .seminar-agenda .seminar-record[data-source=sheet]{gap:4px;padding-top:12px}
+ .seminar-presentation h3{font-size:22px;margin-bottom:8px}
+ .seminar-meta{column-gap:16px}
+}
 .seminar-presentation + .seminar-presentation{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
 .seminar-presentation .seminar-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0}
 .seminar-record .event-date a{display:inline-flex;align-items:center;min-height:44px;max-width:100%}
-.seminar-presentation .seminar-calendar{margin:12px 0 0}
+.seminar-presentation .seminar-calendar{margin:4px 0 0}
 @media(min-width:901px){
  .seminar-agenda .seminar-record[data-source=sheet]{grid-template-columns:180px minmax(0,1fr);gap:32px}
  .seminar-record[data-source=sheet] .event-date a{align-items:flex-start;padding-block:3px}
