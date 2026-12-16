@@ -39,7 +39,7 @@
   results.replaceChildren();
   if(!query){
    status.textContent=t(indexAvailable?'Explore the Center':'Search index unavailable. Browse the site sections below.');
-   draw(index.filter(item=>['Research','People','Publications'].map(t).includes(item.name)).slice(0,4));
+   draw(index.filter(item=>['Research','People','Seminars','Publications'].map(t).includes(item.name)).slice(0,4));
    return;
   }
   const terms=query.split(' ');

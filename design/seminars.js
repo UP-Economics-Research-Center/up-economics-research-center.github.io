@@ -8,17 +8,24 @@
   const calendarUrl = document.getElementById('seminar-subscription-url');
   const copyCalendar = document.querySelector('[data-copy-calendar]');
   const copyStatus = document.querySelector('[data-copy-calendar-status]');
-  if (calendarUrl && copyCalendar && copyStatus && navigator.clipboard?.writeText) {
+  const manual = document.querySelector('[data-calendar-manual]');
+  const help = document.querySelector('[data-calendar-help]');
+  if (calendarUrl && copyCalendar && copyStatus && manual && help && navigator.clipboard?.writeText) {
+    manual.hidden = true;
+    help.hidden = true;
     copyCalendar.hidden = false;
     copyCalendar.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(calendarUrl.value);
+        manual.hidden = true;
         copyStatus.textContent = language === 'es' ? 'Enlace copiado.' : 'Link copied.';
       } catch {
+        manual.hidden = false;
         calendarUrl.focus();
         calendarUrl.select();
         copyStatus.textContent = language === 'es' ? 'Copia el enlace seleccionado.' : 'Copy the selected link.';
       }
+      help.hidden = false;
     });
   }
   const clock = new Intl.DateTimeFormat('en-US', {
