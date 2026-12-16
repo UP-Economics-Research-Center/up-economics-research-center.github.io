@@ -880,7 +880,6 @@ def build() -> None:
                 source = re.sub(r'aria-label="Play [^"]*"', f'aria-label="Play {e(site_settings["campus_video_title"])}"', source, count=1)
             source = source.replace("UP Economics Research Center", e(site_settings.get("center_name", "UP Economics Research Center")))
             source = source.replace("Universidad Panamericana", e(site_settings.get("university", "Universidad Panamericana")))
-            source = source.replace("Design preview · Illustrative content", e(site_settings.get("footer_note", "Design preview · Illustrative content")))
             path.write_text(source, encoding="utf-8")
 
         # Remove every fictional inline dataset from public output, retaining external shared scripts.
