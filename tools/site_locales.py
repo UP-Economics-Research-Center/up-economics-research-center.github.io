@@ -405,7 +405,7 @@ def generate_languages(site: Path, data, settings, about, sheet_feed=None, semin
         home_active = rel in {'index.html', 'design/homepage-concept.html'}
         home_state = ' class="active" aria-current="page"' if home_active else ''
         home_link = f'<a href="/"{home_state}>Home</a>'
-        is_conference = rel in {'annual-conference.html', 'design/annual-conference.html'}
+        is_conference = rel in {'annual-conference.html', 'design/annual-conference.html', 'conference-call-for-papers.html', 'design/conference-call-for-papers.html'}
         conference_state = ' class="active" aria-current="page"' if is_conference else ''
         conference_link = f'<a href="/annual-conference.html"{conference_state}>Conference</a>'
         if is_conference:

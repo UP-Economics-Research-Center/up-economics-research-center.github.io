@@ -1,4 +1,19 @@
 {
+  "Call for papers and session proposals": "Convocatoria de trabajos y propuestas de sesiones",
+  "Bring your research. Start a conversation.": "Comparte tu investigación. Abre la conversación.",
+  "Submissions not yet open": "El envío de propuestas aún no está abierto",
+  "Share work in progress, get thoughtful feedback, or bring colleagues together around a question worth debating.": "Comparte un trabajo en curso, recibe comentarios de colegas o reúne a un grupo en torno a una pregunta que valga la pena debatir.",
+  "Two ways to take part in the proposed UP–IPADE economics conference: submit a paper or extended abstract, or propose a session.": "Dos maneras de participar en la conferencia de economía UP–IPADE: enviar un artículo o resumen ampliado, o proponer una sesión.",
+  "Submit a paper or extended abstract": "Envía un artículo o un resumen ampliado",
+  "See the full call": "Consulta la convocatoria",
+  "Send a complete paper or an extended abstract. In an extended abstract, explain the research question, why it matters, the data or approach, and any results available. Include the title, authors, and affiliations.": "Envía un artículo completo o un resumen ampliado. Si envías un resumen, explica la pregunta de investigación, por qué importa, los datos o el enfoque y los resultados disponibles. Incluye el título, los autores y sus afiliaciones.",
+  "Build a session around a shared theme. Include a working title, the main question, what the audience would learn, and a suggested format. List prospective speakers and note which have confirmed their interest.": "Organiza una sesión en torno a un tema común. Incluye un título provisional, la pregunta principal, qué aportaría la sesión al público y un formato sugerido. Menciona a los posibles ponentes e indica quiénes ya confirmaron su interés.",
+  "Researchers, faculty, and students from UP, IPADE, and other institutions are welcome. We’re especially interested in applied economics research that connects with policy or business practice.": "Invitamos a investigadores, docentes y estudiantes de la UP, el IPADE y otras instituciones. Nos interesan especialmente los trabajos de economía aplicada que dialoguen con las políticas públicas o la práctica empresarial.",
+  "Proposed for August 2027": "Programación prevista: agosto de 2027",
+  "We’ll post the date, venue, submission deadline, and instructions here once they’re confirmed.": "Publicaremos aquí la fecha, la sede, el plazo y las instrucciones de envío una vez confirmados.",
+  "Back to the conference and tentative agenda": "Volver a la conferencia y al programa provisional",
+  "Share a complete draft or an extended abstract with your research question, approach, and any results available.": "Comparte un borrador completo o un resumen ampliado con tu pregunta de investigación, tu enfoque y los resultados disponibles.",
+  "Bring together speakers around a common question or theme, and suggest a format for discussion.": "Reúne a ponentes en torno a una pregunta o un tema común y sugiere un formato de discusión.",
   "Tentative agenda": "Programa provisional",
   "All times are provisional.": "Todos los horarios son provisionales.",
   "Registration": "Registro",
@@ -340,5 +355,10 @@
   "Past seminars will appear here automatically after their date.": "Los seminarios aparecerán aquí automáticamente cuando haya pasado su fecha.",
   "Previous": "Anterior",
   "Next": "Siguiente",
-  "Add to Google Calendar": "Agregar a Google Calendar"
+  "Add to Google Calendar": "Agregar a Google Calendar",
+  "Submission form": "Formulario de propuestas",
+  "UP–IPADE submission form": "Formulario de propuestas UP–IPADE",
+  "Open the form in a new tab": "Abrir el formulario en otra pestaña",
+  "Submissions open": "Envío de propuestas abierto",
+  "We’ll post the date, venue, and submission deadline here once they’re confirmed.": "Publicaremos aquí la fecha, la sede y el plazo de envío una vez confirmados."
 }
